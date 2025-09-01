@@ -6,8 +6,8 @@ struct MyOrder: View {
     var body: some View {
         ScrollView{
             LazyVGrid(columns: columns) {
-                ForEach(0..<4){_ in
-                    OrderCard()
+                ForEach(orderedProducts){orderProduct in
+                    OrderCard(orderStatus: false, image: orderProduct.image, title: orderProduct.title, desc: orderProduct.desc, price: orderProduct.price, productColor: orderProduct.productColor, qty: orderProduct.qty)
                 }
             }
         }

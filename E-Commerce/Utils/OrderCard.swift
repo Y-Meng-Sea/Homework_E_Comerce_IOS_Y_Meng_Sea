@@ -2,36 +2,38 @@ import SwiftUI
 import Foundation
 
 struct OrderCard: View {
-    var orderStatus: Bool = false
+    var orderStatus: Bool
+    var image: String
+    var title: String
+    var desc: String
+    var price: Double
+    var productColor: String
+    var qty: Int
     
     var body: some View {
         VStack{
             HStack{
                 HStack{
-                    Image("bagboy1").resizable().scaledToFit().frame(width: 100).cornerRadius(20)
+                    Image(image).resizable().scaledToFit().frame(width: 100).cornerRadius(20)
                     VStack(alignment: .leading){
-                        Text("Big Bag Limited Edition 29").bold().font(.headline)
-                        Group{
-                            HStack{
-                                Text("Color:").opacity(0.5)
-                                Text("White").bold()
-                            }
-                            HStack{
-                                
-                                    Text("Qty:").opacity(0.5)
-                                    Text("20").bold()
-                                
-                            }
+                        Text(title).bold().font(.headline)
+                        HStack{
+                            Text("Color:").opacity(0.5)
+                            Text(productColor).bold()
                         }.font(.subheadline)
-
+                        HStack{
+                                Text("Qty:").opacity(0.5)
+                                Text(String(qty)).bold()
+                            
+                        }.font(.subheadline)
                     }
                 }
                 VStack{
                     Button {
                         // print
                     } label: {
-                        Text(orderStatus ? "OnProgress" : "Completed")
-                            .foregroundStyle(orderStatus ? .yellow : .green)
+                        Text(orderStatus ? "Completed" : "OnProgress")
+                            .foregroundStyle(orderStatus ? .green : .yellow )
                             .bold()
                             .font(.headline)
                             .padding(.horizontal,10)
@@ -39,9 +41,9 @@ struct OrderCard: View {
                             .background(RoundedRectangle(
                                 cornerRadius: 10,
                                 style: .continuous)
-                            .stroke(Color(orderStatus ? .yellow : .green), lineWidth: 1))
+                            .stroke(Color(orderStatus ? .green : .yellow ), lineWidth: 1))
                     }
-                    Text("$ 100.00").bold().font(.headline)
+                    Text(String(price)).bold().font(.headline)
 
                 }
             }

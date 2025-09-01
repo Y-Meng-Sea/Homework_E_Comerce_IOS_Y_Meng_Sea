@@ -6,8 +6,8 @@ struct HistoryOrder: View {
     var body: some View {
         ScrollView{
             LazyVGrid(columns: columns) {
-                ForEach(0..<5){_ in
-                    OrderCard()
+                ForEach(orderedProducts){orderProduct in
+                    OrderCard(orderStatus: true, image: orderProduct.image, title: orderProduct.title, desc: orderProduct.desc, price: orderProduct.price, productColor: orderProduct.productColor, qty: orderProduct.qty)
                 }
             }
         }
